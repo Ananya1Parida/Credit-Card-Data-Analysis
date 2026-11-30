@@ -1,0 +1,11 @@
+                                                   The Jenner System               05:35 Monday, November 30, 2026     1
+
+P_CATEGORY  State         Methodpay          spend
+--------------------------------------------------
+LUGGAGE     Kerala        Credit_card         2999
+LUGGAGE     Odisha        Prepaid_card      1452.5
+SHOES       Karnataka     Credit_card      4308.02
+SHOES       Kerala        Prepaid_card       780.5
+SHOES       Odisha        Credit_card      3384.74
+TOYS        Karnataka     Mobile_billing       220
+TOYS        Odisha        Mobile_billing       150

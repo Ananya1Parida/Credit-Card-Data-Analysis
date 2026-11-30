@@ -1,0 +1,48 @@
+                                                   The Jenner System               05:35 Monday, November 30, 2026     1
+
+customer       age    limits  segment
+--------------------------------------------------
+A1              17    500000  Self_Employed
+                                                   The Jenner System               05:35 Monday, November 30, 2026     2
+
+costomer   monthly  monthly_spend
+---------------------------------
+A1               1         3318.5
+A1               2         4411.2
+A2               1          32480
+A3               3        1250.75
+A4               2           9800
+A4               3        15400.3
+A5               1            640
+A6               2         7200.9
+                                                   The Jenner System               05:35 Monday, November 30, 2026     3
+
+costomer   monthly  monthly_repayment
+-------------------------------------
+A1               1             3318.5
+A1               2             4411.2
+A2               1              32480
+A4               2               9800
+A5               3                640
+                                                   The Jenner System               05:35 Monday, November 30, 2026     4
+
+segment               spending_money
+------------------------------------
+Salaried_MNC                   33120
+Self_Employed                  32930
+Salaried_Pvt                 8451.65
+                                                   The Jenner System               05:35 Monday, November 30, 2026     5
+
+total_spending  age_group
+----------------------------
+         32480  30-39
+       32401.2  40 and above
+        7729.7  Under 18
+       1890.75  18-29
+                                                   The Jenner System               05:35 Monday, November 30, 2026     6
+
+typess        Spending
+----------------------
+Travel         47880.3
+Bills          20319.4
+Food           6301.95
