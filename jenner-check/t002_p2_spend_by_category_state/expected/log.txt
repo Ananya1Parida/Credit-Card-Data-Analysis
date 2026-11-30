@@ -1,0 +1,40 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* small stand-in tables with the column names the script reads (cb2 = transactions, ci = customers) */
+4          data cb2;
+5            input cc P_CATEGORY :$10. Methodpay :$14. Price Selling_price;
+6            datalines;
+15         ;
+16         run;
+NOTE: DATA WORK.CB2
+
+NOTE: Processing inline DATALINES (8 lines)
+
+NOTE: The data set WORK.CB2 has 8 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+17         data ci;
+18           input C_ID Name :$8. Age State :$12. Gender $;
+19           datalines;
+24         ;
+25         run;
+NOTE: DATA WORK.CI
+
+NOTE: Processing inline DATALINES (4 lines)
+
+NOTE: The data set WORK.CI has 4 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+26
+27         /* -- 8-Calculate the spend in terms of Product, State and Payment method. */
+28         proc sql;
+29         SELECT P_CATEGORY, ci.State, Methodpay, SUM(Price) as spend
+30         FROM work.cb2 join work.ci on ci.C_ID =cb2.cc
+31         GROUP BY P_CATEGORY, ci.State, Methodpay;
+32         quit;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.

@@ -1,0 +1,118 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* small stand-in tables with the column names the script reads (l.cb, l.spend) */
+4          libname l "%sysfunc(pathname(work))";
+NOTE: Library L assigned path=/tmp/work/r_020748fb150c474fa6086a173a2d877c/work/a5d69f62-a2a3-44b1-acbf-6b2a33a7c192.
+5          data l.cb;
+6            input customer $ age limits segment :$20.;
+7            datalines;
+14         ;
+15         run;
+NOTE: DATA L.CB
+
+NOTE: Processing inline DATALINES (6 lines)
+
+NOTE: The data set L.CB has 6 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+16         data l.spend;
+17           input costomer $ month :yymmdd10. typess :$12. amount;
+18           format month yymmdd10.;
+19           datalines;
+28         ;
+29         run;
+NOTE: DATA L.SPEND
+
+NOTE: Processing inline DATALINES (8 lines)
+
+NOTE: The data set L.SPEND has 8 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+30         data l.repayment;
+31           input costomer $ month :yymmdd10. amount;
+32           format month yymmdd10.;
+33           datalines;
+39         ;
+40         run;
+NOTE: DATA L.REPAYMENT
+
+NOTE: Processing inline DATALINES (5 lines)
+
+NOTE: The data set L.REPAYMENT has 5 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+41
+42         /* 1 Provide a meaningful treatment to all values where age is less than 18. */
+43         proc sql;
+44         select * from l.cb
+45         where age <18;
+46         quit;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+47
+48         /* -- 4 Monthly spend of each customer */
+49         proc sql;
+50         SELECT costomer, Month(Month) AS monthly, SUM(Amount) AS monthly_spend
+51         FROM l.spend
+52         GROUP BY costomer,Month(Month)  ;
+53         quit;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+54
+55         /* -- 5 Monthly repayment of each customer. */
+56         proc sql;
+57         SELECT costomer, Month(Month) AS monthly, SUM(Amount) AS monthly_repayment
+58         FROM l.repayment
+59         GROUP BY costomer, Month(Month);
+60         quit;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+61
+62         /* -- 7 People in which segment are spending more money. */
+63         proc sql;
+64         SELECT Segment ,sum(Amount) as spending_money
+65         FROM l.cb join l.spend on spend.costomer = cb.customer
+66         group by Segment
+67         order by spending_money desc;
+68         quit;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+69
+70         /* -- 8 Which age group is spending more money? */
+71         proc sql;
+72         SELECT SUM(Amount) AS total_spending ,
+73
+74                 CASE
+75                     WHEN Age < 18 THEN 'Under 18'
+76                     WHEN Age >= 18 AND Age < 30 THEN '18-29'
+77                     WHEN Age >= 30 AND Age < 40 THEN '30-39'
+78                     ELSE '40 and above'
+79                  END  AS age_group
+80         from l.cb
+81         join l.spend on cb.customer = spend.costomer
+82         GROUP BY age_group
+83         ORDER BY total_spending DESC
+84         ;
+85         quit ;
+86
+87         /* -- 10 In which category the customers are spending more money? */
+88         proc sql;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+89         SELECT typess,sum(Amount) as Spending FROM l.spend
+90         GROUP BY typess
+91         ORDER BY Spending DESC
+92         ;
+93         quit;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
